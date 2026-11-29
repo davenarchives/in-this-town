@@ -1,0 +1,23 @@
+# Rendered videos, local story workspaces & raw frame sequences (too large / personal for GitHub)
+Final Videos/
+videos/
+
+# Reference video analysis, experiments & local TTS model weights
+experiment-train/
+models/
+assets/ref_analysis/
+assets/preview_stills/
+assets/next_gen_stills/
+
+# Generated scripts, logs, caches & OS files
+*_v1.py
+log_*.txt
+*_progress.txt
+post_target.txt
+blender_path.txt
+__pycache__/
+*.pyc
+*.blend1
+.DS_Store
+Thumbs.db
+.env

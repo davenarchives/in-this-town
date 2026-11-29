@@ -1,0 +1,6 @@
+USED ENVIRONMENTS — one line per set used in a finished video (video name: sets). Read before planning; don't repeat rooms.
+
+goodbye: Colourful Town Square, Leo's Cozy Cottage Entryway, Midnight Train Station
+clone: Clone Plaza (School/Office Street), School Classroom, Modern Office, Moonlit Twin-Bed Bedroom, Upstairs Hallway (Basement Door), Secret Photo Basement & Mirror Chamber
+yuna: Sakura Red-Umbrella Promenade, High School Classroom (New Couple Board), Rainy Town Border Gate, Real-World Hospital Room
+richpoor: Luxury Billionaire Row (Cardboard House, Marble Fountain, Dog Pool, Lemonade Stand), Golden Nursery, Extravagant Mansion Store Showroom, Hero's White-and-Gold Mega-Mansion & Rooftop Pool

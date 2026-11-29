@@ -1,0 +1,13 @@
+DAVEN ROBLOX SHORT STORIES STUDIO — LICENSE
+(c) 2026 Daven. All rights reserved.
+
+This studio kit — engine, upgraded sceneries (`engine/studio_sets.py`), caption & voice pipeline (`tools/`),
+cinematography & story playbooks, avatars, branding assets (`assets/channel_pfp.jpg`), and story scripts —
+is shared FREE and is NOT FOR SALE.
+
+You MAY:
+- Use this studio to make your own videos (including monetised YouTube/TikTok/IG/FB videos) and share the free repo as-is.
+
+You MAY NOT:
+- Sell it, resell it, put it behind a paywall, bundle it into a paid course/product, or claim it as your own.
+- Remove the subtle in-world channel profile picture trademark (`assets/channel_pfp.jpg` — billboard, poster, magazine, newspaper, or phone prop) without explicit permission from Daven.

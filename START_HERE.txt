@@ -1,0 +1,18 @@
+IN THIS TOWN — ROBLOX SHORT STORIES STUDIO
+==========================================
+
+(c) 2026 Daven. Free kit, NOT FOR SALE.
+Use it for your own YouTube, TikTok, Instagram, and Facebook videos. Do not sell or resell this kit.
+
+SETUP (once)
+1. Install Blender 5.0+ from https://www.blender.org/download/
+2. Install FFmpeg (winget install Gyan.FFmpeg) and Python 3.10+.
+3. Unzip this folder anywhere on your PC.
+4. Attach this kit to Claude, Gemini, or ChatGPT and send:
+
+   Set up my In This Town Roblox Stories studio from this kit. Read README.md, SKILL.md, and WORKFLOW_RULES.md, then wait for my voiceover or script.
+
+EVERY VIDEO AFTER THAT
+1. Send your voiceover MP3, OR just send a text script (tools/voice.py generates the offline Adam voice automatically).
+2. Wait for the 3x2 preview stills contact sheet and approve or request fixes.
+3. Let Blender render 1080p @ 30fps with 1-word pop captions and background music into Final Videos/.

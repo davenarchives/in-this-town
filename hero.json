@@ -1,0 +1,38 @@
+{
+  "name": "Hero",
+  "mode": "import",
+  "fam": "npc",
+  "skin": "light",
+  "scale": 1.0,
+  "top": [
+    0.2,
+    0.45,
+    0.9
+  ],
+  "sleeve": [
+    0.2,
+    0.45,
+    0.9
+  ],
+  "legs": [
+    0.15,
+    0.18,
+    0.3
+  ],
+  "shoes": [
+    0.95,
+    0.95,
+    0.95
+  ],
+  "hair": [
+    "r_short",
+    [
+      0.25,
+      0.15,
+      0.08
+    ]
+  ],
+  "extras": [],
+  "import_id": "17",
+  "import_faces": "emotion"
+}

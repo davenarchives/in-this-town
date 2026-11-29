@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In This Town — Free 3D Roblox Story Studio by Daven</title>
+  <meta name="description" content="Turn any script or voiceover into 3D Roblox 'In This Town' short stories. Attach the free kit to Claude, Gemini, or ChatGPT, approve preview stills, and render 1080p captioned Shorts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --lime: #ddf93f;
+      --lime-soft: #eefdc0;
+      --ink: #0b0b0f;
+      --muted: #5a6070;
+      --line: #e5e7ee;
+      --soft: #f4f5f8;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 0 28px 68px;
+    }
+
+    /* Top Nav */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 82px; gap: 16px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em;
+    }
+    .logo img {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--ink);
+    }
+    .logo-dot { position: relative; z-index: 1; padding: 0 3px; }
+    .logo-dot::after {
+      content: ""; position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border-radius: 50%; background: var(--lime); z-index: -1;
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; border: 0; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-black { background: var(--ink); color: var(--white); box-shadow: 0 8px 20px rgba(11,11,15,0.15); }
+    .btn-soft { background: var(--soft); color: var(--ink); }
+    .btn-lime { background: var(--lime); color: var(--ink); }
+
+    /* Hero Lime Card */
+    .hero-card {
+      position: relative;
+      background: var(--lime);
+      border-radius: 28px;
+      padding: 52px 48px 50px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-pill {
+      display: inline-block; background: rgba(11,11,15,0.09); color: var(--ink);
+      font-size: 0.78rem; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+      margin-bottom: 16px; letter-spacing: 0.02em;
+    }
+    .hero-title {
+      font-size: clamp(2.25rem, 4.6vw, 3.45rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.02rem; color: #1d2110; max-width: 44ch;
+      margin-bottom: 24px; font-weight: 500;
+    }
+    .hero-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-meta { margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: rgba(11,11,15,0.72); }
+    .arrow-svg { position: absolute; right: -10px; bottom: 38px; width: 84px; pointer-events: none; }
+
+    /* Tilted Dual 9:16 Phone Mockups */
+    .phones { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+    .phone {
+      width: 205px; aspect-ratio: 9 / 16; border-radius: 28px; padding: 0;
+      overflow: hidden; position: absolute;
+      box-shadow: 0 28px 50px rgba(11, 11, 15, 0.22);
+      background: #0b0b0f;
+    }
+    .phone::before {
+      content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 56px; height: 12px; border-radius: 999px; background: #0b0b0f; z-index: 3;
+      pointer-events: none;
+    }
+    .phone img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .phone-front {
+      left: 22px; top: 4px; transform: rotate(-4deg); z-index: 3;
+      border: 6px solid var(--white);
+    }
+    .phone-back {
+      right: 14px; top: 24px; transform: rotate(5deg); z-index: 2;
+      border: 6px solid #161922;
+    }
+
+    /* Highlighted Marker Text */
+    mark {
+      background: var(--lime); color: var(--ink);
+      padding: 1px 6px; border-radius: 6px; font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Social Strip (4 clean columns) */
+    .socials {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      margin-top: 24px;
+    }
+    .soc {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--soft); border: 1.5px solid transparent;
+      border-radius: 16px; padding: 13px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .soc:hover { transform: translateY(-2px); border-color: var(--ink); background: var(--white); }
+    .soc-ic {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; color: #fff;
+    }
+    .soc-ic svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+    .ic-yt { background: #ff0000; }
+    .ic-tt { background: #0b0b0f; }
+    .ic-ig { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); }
+    .ic-fb { background: #1877f2; }
+    .soc strong { display: block; font-size: 0.9rem; line-height: 1.2; }
+    .soc span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 54px 0 8px; }
+    .kicker {
+      display: inline-block; font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      background: var(--lime); color: var(--ink); padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 10px;
+    }
+    h2 { font-size: clamp(1.7rem, 3.1vw, 2.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; max-width: 56ch; margin-top: 8px; margin-bottom: 24px; }
+
+    /* Section 1: What Is It */
+    .about-grid {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px;
+      align-items: center;
+    }
+    .showcase-frame {
+      background: var(--soft); border: 1px solid var(--line);
+      border-radius: 22px; padding: 12px;
+    }
+    .showcase-frame img { width: 100%; display: block; border-radius: 14px; }
+    .showcase-cap { font-size: 0.82rem; color: var(--muted); margin-top: 10px; text-align: center; font-weight: 600; }
+    .about-list { display: grid; gap: 12px; }
+    .about-item {
+      background: var(--soft); border-radius: 18px; padding: 16px 18px;
+      border: 1.5px solid transparent; display: flex; gap: 14px; align-items: flex-start;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .about-item:hover { border-color: var(--ink); background: var(--white); }
+    .about-ic {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--lime);
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .about-ic svg { width: 17px; height: 17px; }
+    .about-item h3 { font-size: 1rem; font-weight: 800; margin-bottom: 3px; }
+    .about-item p { font-size: 0.89rem; color: #363c4a; }
+
+    /* Section 2: Balanced 3x2 Workflow Grid */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .step-card {
+      background: var(--soft); border-radius: 22px; padding: 22px;
+      border: 1.5px solid transparent; transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-card:hover { border-color: var(--ink); background: var(--white); }
+    .step-card.featured { background: var(--lime-soft); border-color: #c8e927; }
+    .step-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 8px; background: var(--ink); color: var(--lime);
+      display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+    }
+    .step-card h3 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .step-card p { font-size: 0.9rem; color: #2b303c; }
+
+    /* Single-Line Copy-Paste AI Prompt Box */
+    .prompt-wrap { margin-top: 22px; }
+    .prompt-label { font-size: 0.86rem; font-weight: 800; margin-bottom: 8px; display: block; }
+    .copy-box {
+      background: var(--soft);
+      border: 2px dashed var(--ink);
+      border-radius: 18px;
+      padding: 15px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .copy-box code {
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.88rem; color: var(--ink); font-weight: 600; flex: 1 1 320px;
+    }
+    .copy-btn {
+      background: var(--ink); color: var(--lime); border: 0;
+      border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .copy-btn svg { width: 14px; height: 14px; }
+    .copy-btn.copied { background: var(--ok); color: #fff; }
+
+    /* Cast Lineup Strip */
+    .lineup-box {
+      background: var(--soft); border: 1px solid var(--line);
+      border-radius: 22px; padding: 14px; overflow-x: auto;
+    }
+    .lineup-box img {
+      display: block; max-width: none; width: 1650px; height: auto; border-radius: 14px;
+    }
+    .lineup-hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
+
+    /* Aligned Demo Pair (3x2 Stills 27:32 + Final Video 9:16 = exact same height at 1.5fr : 1fr) */
+    .p-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .pill-mini { font-size: 0.72rem; font-weight: 800; background: var(--lime); color: var(--ink); padding: 3px 9px; border-radius: 999px; }
+    .media16-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px;
+      align-items: stretch; max-width: 880px; margin: 0 auto;
+    }
+    .media16-card {
+      background: var(--soft); border: 1px solid var(--line);
+      border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+      height: 100%;
+    }
+    .media16-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .media16-head strong { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .media16-box {
+      position: relative; width: 100%; aspect-ratio: 9 / 16;
+      border-radius: 16px; overflow: hidden; background: #0b0b0f;
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .media16-box.stills-3x2 { aspect-ratio: 27 / 32; }
+    .media16-box img, .media16-box video { width: 100%; height: 100%; object-fit: cover; background: #0b0b0f; display: block; }
+    .media16-cap { font-size: 0.84rem; color: var(--muted); padding: 0 4px 2px; margin-top: auto; }
+
+    /* License Banner */
+    .license-bar {
+      margin-top: 48px; background: var(--ink); color: var(--white);
+      border-radius: 22px; padding: 22px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .license-bar strong { color: var(--lime); }
+    .license-bar p { font-size: 0.9rem; color: #d4dae6; max-width: 66ch; }
+
+    @media (max-width: 920px) {
+      .hero-card, .about-grid, .media16-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phones { height: 340px; margin-top: 10px; }
+      .arrow-svg { display: none; }
+    }
+    @media (max-width: 620px) {
+      .page { padding: 0 16px 48px; }
+      .nav-links { display: none; }
+      .hero-card { padding: 34px 22px; }
+      .steps-grid, .socials { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <nav class="nav">
+      <a class="logo" href="#">
+        <img src="channel_pfp.jpg" alt="Daven" />
+        <span>In This <span class="logo-dot">Town</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Overview</a>
+        <a href="#setup">Workflow</a>
+        <a href="#cast">Cast</a>
+        <a href="#watch">Demo</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-soft" href="https://www.youtube.com/@davenrblx" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-black" href="https://github.com/davenarchives/in-this-town/archive/refs/heads/main.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download .zip
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO LIME CARD -->
+    <div class="hero-card">
+      <div class="hero-left">
+        <div class="hero-pill">Free Kit · Claude, Gemini &amp; ChatGPT</div>
+        <h1 class="hero-title">
+          Turn Any Script Into<br />3D Roblox Stories
+        </h1>
+        <p class="hero-sub">
+          Attach the kit to <b>Claude, Gemini, or ChatGPT</b>, send a voiceover or just a script, approve the preview stills, and render 1080p captioned Shorts.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-black" href="https://github.com/davenarchives/in-this-town/archive/refs/heads/main.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Free Kit (.zip)
+          </a>
+          <a class="btn btn-soft" href="#setup">See Workflow</a>
+        </div>
+        <div class="hero-meta">Free, not for sale · Blender 5 · Offline Adam voice · 1-word captions</div>
+        <svg class="arrow-svg" viewBox="0 0 130 95" fill="none" aria-hidden="true">
+          <path d="M115 8 C126 52, 92 84, 14 78" stroke="#0B0B0F" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M24 68 L11 78 L25 87" stroke="#0B0B0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- TWO 9:16 PHONE MOCKUPS WITH REAL STILLS -->
+      <div class="phones">
+        <div class="phone phone-front">
+          <img src="hero_still_1.jpg" alt="9:16 Roblox Mansion Row render still" />
+        </div>
+        <div class="phone phone-back">
+          <img src="hero_still_2.jpg" alt="9:16 Cardboard Mansion character render still" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIAL FOLLOW BAR (OFFICIAL SVG ICONS) -->
+    <div class="socials">
+      <a class="soc" href="https://www.youtube.com/@davenrblx" target="_blank" rel="noopener">
+        <div class="soc-ic ic-yt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        </div>
+        <div><strong>YouTube</strong><span>@davenrblx</span></div>
+      </a>
+      <a class="soc" href="https://www.tiktok.com/@davnrblx" target="_blank" rel="noopener">
+        <div class="soc-ic ic-tt" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg>
+        </div>
+        <div><strong>TikTok</strong><span>@davnrblx</span></div>
+      </a>
+      <a class="soc" href="https://www.instagram.com/davenrblx/" target="_blank" rel="noopener">
+        <div class="soc-ic ic-ig" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.39 2.12a5.86 5.86 0 0 0 2.12 1.39c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.39 5.86 5.86 0 0 0 1.39-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.39-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+        </div>
+        <div><strong>Instagram</strong><span>@davenrblx</span></div>
+      </a>
+      <a class="soc" href="https://www.facebook.com/profile.php?id=61596929073932" target="_blank" rel="noopener">
+        <div class="soc-ic ic-fb" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.09 24 12.07Z"/></svg>
+        </div>
+        <div><strong>Facebook</strong><span>Daven Reels</span></div>
+      </a>
+    </div>
+
+    <!-- SECTION 1: OVERVIEW -->
+    <section id="about">
+      <div class="kicker">Overview</div>
+      <h2>3D Roblox Story Studio, Driven by AI</h2>
+      <p class="sec-sub">Everything needed to turn a voiceover or text script into a finished 1080p Roblox Short.</p>
+
+      <div class="about-grid">
+        <div class="showcase-frame">
+          <img src="showcase.jpg" alt="3D renders from the In This Town Studio kit" />
+          <div class="showcase-cap">Rendered directly from this kit in Blender 5.</div>
+        </div>
+
+        <div class="about-list">
+          <div class="about-item">
+            <div class="about-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <div>
+              <h3>Lore-Accurate 3D Worlds</h3>
+              <p>Procedural <mark>town squares</mark>, mansions, schools, and interiors built to match your script.</p>
+            </div>
+          </div>
+
+          <div class="about-item">
+            <div class="about-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <div>
+              <h3>262 Emotion Faces &amp; Lip-Sync</h3>
+              <p>Characters blink, lip-sync to audio, and switch expressions on <mark>your own avatar</mark>.</p>
+            </div>
+          </div>
+
+          <div class="about-item">
+            <div class="about-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div>
+              <h3>Voiceover MP3 or Script Only</h3>
+              <p>Upload your own narration or just paste a script — built-in <mark>Adam</mark> voice runs free offline.</p>
+            </div>
+          </div>
+
+          <div class="about-item">
+            <div class="about-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <h3>Preview Stills Before Render</h3>
+              <p>Review every shot in seconds, approve changes, then export <mark>1080p + 1-word captions</mark> and BGM.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WORKFLOW & SETUP -->
+    <section id="setup">
+      <div class="kicker">Workflow</div>
+      <h2>Set Up Once, Then Just Chat</h2>
+      <p class="sec-sub">Install three free tools once. Every video after that happens inside Claude, Gemini, or ChatGPT.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge"><span class="step-num">1</span> Tools</div>
+          <h3>Install Blender, FFmpeg &amp; Python</h3>
+          <p>Install <mark>Blender 5+</mark>, <mark>FFmpeg</mark>, and <mark>Python 3.10+</mark>. The kit drives them automatically.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge"><span class="step-num">2</span> Kit</div>
+          <h3>Download &amp; Unzip</h3>
+          <p>Download the free <a href="https://github.com/davenarchives/in-this-town/archive/refs/heads/main.zip"><b>.zip kit</b></a> and extract it anywhere on your computer.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge"><span class="step-num">3</span> AI Chat</div>
+          <h3>Attach to Claude, Gemini or ChatGPT</h3>
+          <p>Open a chat in <mark>Claude</mark>, <mark>Gemini</mark>, or <mark>ChatGPT</mark>, attach the kit, and send the prompt below.</p>
+        </div>
+
+        <div class="step-card featured" id="voice">
+          <div class="step-badge"><span class="step-num">4</span> Story Input</div>
+          <h3>Send Your Voice or Script</h3>
+          <p>Send a voiceover MP3 <b>or</b> just a text script. Built-in <code>tools/voice.py</code> generates the offline <mark>Adam</mark> narrator voice.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge"><span class="step-num">5</span> Review</div>
+          <h3>Approve Preview Stills</h3>
+          <p>Wait a few seconds for a contact sheet of preview stills. Request tweaks or confirm to render.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge"><span class="step-num">6</span> Export</div>
+          <h3>Render 1080p Final</h3>
+          <p>Exports <code>1080×1920 @ 30fps</code> with <mark>1-word pop captions</mark> and auto-mixed <mark>BGM</mark>.</p>
+        </div>
+      </div>
+
+      <!-- SINGLE-LINE COPY-PASTE PROMPT -->
+      <div class="prompt-wrap">
+        <span class="prompt-label">Paste into Claude, Gemini, or ChatGPT after attaching the kit:</span>
+        <div class="copy-box">
+          <code>Set up my In This Town Roblox Stories studio from this kit. Read README.md, SKILL.md, and WORKFLOW_RULES.md, then wait for my voiceover or script.</code>
+          <button class="copy-btn" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Prompt</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAST INCLUDED LINEUP -->
+    <section id="cast">
+      <div class="kicker">Cast</div>
+      <h2>16 Ready-Made Avatars</h2>
+      <p class="sec-sub">Includes side cast <b>c1–c15</b> plus custom emotion-ready <b>c16</b> and <b>c17</b> in <code>packs/</code>.</p>
+      <div class="lineup-box">
+        <img src="cast_lineup.jpg" alt="Lineup of 16 included Roblox avatars: c1 through c17" />
+      </div>
+      <div class="lineup-hint">Scroll horizontally to view all 16 avatars.</div>
+    </section>
+
+    <!-- SECTION 3: DEMO (ALIGNED 3x2 PREVIEW STILLS + 9:16 FINAL VIDEO) -->
+    <section id="watch">
+      <div class="kicker">Demo</div>
+      <h2>Preview Stills to 1080p Final</h2>
+      <p class="sec-sub">Approve the 3×2 stills first, then let Blender render and assemble the final Short.</p>
+
+      <div class="media16-grid">
+        <div class="media16-card">
+          <div class="media16-head">
+            <strong><span class="p-dot" style="background:#0b0b0f;"></span>1 · Preview Stills</strong>
+            <span class="pill-mini">3×2 Grid</span>
+          </div>
+          <div class="media16-box stills-3x2">
+            <img src="stills_3x2.jpg" alt="3x2 preview stills contact sheet before final render" />
+          </div>
+          <div class="media16-cap">3×2 contact sheet to approve sets, framing, and faces before render.</div>
+        </div>
+
+        <div class="media16-card">
+          <div class="media16-head">
+            <strong><span class="p-dot" style="background:#ff0000;"></span>2 · Final Video</strong>
+            <span class="pill-mini">9:16 · 1080p</span>
+          </div>
+          <div class="media16-box">
+            <video controls playsinline preload="metadata">
+              <source src="demo_final.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="media16-cap">Rendered in Blender 5.3 with 1-word pop captions and BGM.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LICENSE FOOTER BANNER -->
+    <div class="license-bar">
+      <div>
+        <p><strong>© 2026 Daven · Free, Not For Sale.</strong> Free for your own YouTube, TikTok, Instagram, and Facebook videos.</p>
+      </div>
+      <a class="btn btn-lime" href="https://github.com/davenarchives/in-this-town" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function copyPrompt(btn) {
+      const code = btn.previousElementSibling.innerText.trim();
+      const label = btn.querySelector("span");
+      navigator.clipboard.writeText(code).then(() => {
+        label.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(() => { label.textContent = "Copy Prompt"; btn.classList.remove("copied"); }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
