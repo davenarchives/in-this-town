@@ -1,17 +1,3 @@
-newmtl KidBaconHair1Mtl
-Material Color
-Ka 0.940601 0.940601 0.940601
-Kd 0.940601 0.940601 0.940601
-Ks 0.0590181 0.0590181 0.0590181 
-
-d 1
-
-Ns 0
-
-map_Ka KidBaconHair1_diff.png
-map_Kd KidBaconHair1_diff.png
-map_d KidBaconHair1_diff.png
-
 newmtl Handle1Mtl
 Material Color
 Ka 0.373615 0.368591 0.383775
@@ -25,4 +11,18 @@ Ns 0
 map_Ka Handle1_diff.png
 map_Kd Handle1_diff.png
 map_d Handle1_diff.png
+
+newmtl NpcBoy1Mtl
+Material Color
+Ka 1 0.612066 0.325037
+Kd 1 0.612066 0.325037
+Ks 0.0627451 0.0384041 0.0203945 
+
+d 1
+
+Ns 0
+
+map_Ka NpcBoy1_diff.png
+map_Kd NpcBoy1_diff.png
+map_d NpcBoy1_diff.png
 
