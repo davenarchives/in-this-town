@@ -40,7 +40,7 @@ Automated 3D Roblox **"In This Town"** short-story studio in **Blender 5** — a
 | `skills/` | Modular worldbuilding (`worldbuilding-environment.md`) & transcript directing (`transcript-director.md`) |
 | `engine/` | Core Blender 5 animation engine (`anim_kit.py`), reusable sets (`studio_sets.py`), and V2 procedural PBR shaders & sky (`materials_v2.py`, `lighting_v2.py`, `sets_v2.py`, `camera_v2.py`) |
 | `tools/` | `voice.py` (free Kokoro `am_adam` `1.25x` + pitch), `captions.py` (1-word pop captions), `assemble.py`, `sheets.py`, `run_local.py` |
-| `packs/` | 16 rigged Roblox avatars (`c1`–`c7`, `c9`–`c17`) |
+| `packs/` | 14 rigged Roblox avatars (`c2`, `c4`–`c7`, `c9`–`c17`) |
 | `faces2/` | 262 animated emotion faces & lip-sync mouths |
 | `examples/` | Ready-to-read example story scripts (`cardboard_mansion_demo_section.py`, `whatever_you_eat_section.py`) |
 | `music/` & `assets/` | Default background music (`music/bgm.mp3`) & subtle in-world trademark (`assets/channel_pfp.jpg`) |
