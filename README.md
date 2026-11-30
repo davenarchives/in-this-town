@@ -18,7 +18,7 @@ Automated 3D Roblox **"In This Town"** short-story studio in **Blender 5** — a
 2. **Download & unzip** the kit (`Download .zip` — no Git commands needed).
 3. **Attach to Claude, ChatGPT, or Gemini** and paste:
    ```
-   Set up my In This Town Roblox Stories studio from this kit. Read SKILL.md, WORKFLOW_RULES.md, CINEMATOGRAPHY_PLAYBOOK.md, and skills/worldbuilding-environment.md and follow them.
+   Set up my Roblox Shorts studio from this kit. Read SKILL.md and follow it.
    ```
 4. **Send your voiceover MP3 — OR just send your script:**
    - Already have a voiceover? Drop the `.mp3` straight into the chat.

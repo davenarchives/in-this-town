@@ -1,53 +1,168 @@
 {
-  "title": "In This Town — Day to Night Demo",
+  "title": "In This Town — Remotion 5s Expression & Walk Test",
   "fps": 30,
-  "durationSec": 6,
+  "durationSec": 5,
   "cast": [
-    { "id": "hero", "skin": "#f5cfa0", "shirt": "#e5e7eb", "pants": "#2c4257", "hair": "#1b1a1d", "scale": 1.0 },
-    { "id": "friend", "skin": "#e8b98a", "shirt": "#2563eb", "pants": "#1e293b", "hair": "#5a3825", "scale": 1.0 }
+    {
+      "id": "hero",
+      "fam": "npc",
+      "skin": "#f5cfa0",
+      "shirt": "#f1f5f9",
+      "pants": "#2c4257",
+      "hair": "#1b1a1d",
+      "scale": 1.0
+    },
+    {
+      "id": "friend",
+      "fam": "npc",
+      "skin": "#e8b98a",
+      "shirt": "#2563eb",
+      "pants": "#1e293b",
+      "hair": "#5a3825",
+      "scale": 1.0
+    }
   ],
   "shots": [
     {
-      "startSec": 0,
-      "endSec": 2,
+      "startSec": 0.0,
+      "endSec": 1.7,
       "mood": "day",
       "world": "mansion_row",
-      "camPos": [0, 4.8, 12],
-      "camLookAt": [0, 2.4, -2],
+      "camPos": [
+        0,
+        3.8,
+        10.5
+      ],
+      "camLookAt": [
+        0,
+        2.5,
+        -1
+      ],
       "actors": {
-        "hero": { "from": [-4, 0], "to": [-0.5, 0], "headingDeg": 20, "emotion": "happy" },
-        "friend": { "from": [3, 0], "to": [2.2, 0], "headingDeg": -20, "emotion": "smug" }
+        "hero": {
+          "from": [
+            -3.6,
+            0.8
+          ],
+          "to": [
+            -0.9,
+            0.8
+          ],
+          "headingDeg": 24,
+          "emotion": "happy"
+        },
+        "friend": {
+          "from": [
+            1.8,
+            0.8
+          ],
+          "to": [
+            1.5,
+            0.8
+          ],
+          "headingDeg": -22,
+          "emotion": "smug"
+        }
       }
     },
     {
-      "startSec": 2,
-      "endSec": 4,
+      "startSec": 1.7,
+      "endSec": 3.4,
       "mood": "sunset",
       "world": "town_square",
-      "camPos": [0, 4.4, 9],
-      "camLookAt": [0, 2.6, -2],
+      "camPos": [
+        0,
+        3.6,
+        6.2
+      ],
+      "camLookAt": [
+        0,
+        3.1,
+        0
+      ],
       "actors": {
-        "hero": { "from": [-1.5, 1], "to": [0, 1], "headingDeg": 0, "emotion": "shock", "armRaise": 0.9 }
+        "hero": {
+          "from": [
+            -0.5,
+            0.6
+          ],
+          "to": [
+            0.0,
+            0.6
+          ],
+          "headingDeg": 0,
+          "emotion": "shock",
+          "armRaise": 1.15
+        }
       }
     },
     {
-      "startSec": 4,
-      "endSec": 6,
+      "startSec": 3.4,
+      "endSec": 5.0,
       "mood": "night",
       "world": "town_square",
-      "camPos": [0, 4.0, 8],
-      "camLookAt": [0, 2.6, -2],
+      "camPos": [
+        0,
+        3.5,
+        5.8
+      ],
+      "camLookAt": [
+        0,
+        3.1,
+        0
+      ],
       "actors": {
-        "hero": { "from": [0, 1], "to": [0, 1], "headingDeg": 0, "emotion": "scared" }
+        "hero": {
+          "from": [
+            0.0,
+            0.6
+          ],
+          "to": [
+            0.0,
+            0.6
+          ],
+          "headingDeg": 0,
+          "emotion": "scared",
+          "armRaise": 0.45
+        }
       }
     }
   ],
   "captions": [
-    { "word": "IN", "startSec": 0.1, "endSec": 0.4 },
-    { "word": "THIS", "startSec": 0.4, "endSec": 0.8 },
-    { "word": "TOWN,", "startSec": 0.8, "endSec": 1.4 },
-    { "word": "NIGHT", "startSec": 4.1, "endSec": 4.7 },
-    { "word": "CHANGES", "startSec": 4.7, "endSec": 5.3 },
-    { "word": "EVERYTHING.", "startSec": 5.3, "endSec": 5.9 }
+    {
+      "word": "IN",
+      "startSec": 0.05,
+      "endSec": 0.35
+    },
+    {
+      "word": "THIS",
+      "startSec": 0.35,
+      "endSec": 0.70
+    },
+    {
+      "word": "TOWN,",
+      "startSec": 0.70,
+      "endSec": 1.25
+    },
+    {
+      "word": "WAIT...",
+      "startSec": 1.75,
+      "endSec": 2.45
+    },
+    {
+      "word": "WHAT?!",
+      "startSec": 2.50,
+      "endSec": 3.30
+    },
+    {
+      "word": "NIGHT",
+      "startSec": 3.45,
+      "endSec": 4.00
+    },
+    {
+      "word": "FALLS.",
+      "startSec": 4.05,
+      "endSec": 4.95
+    }
   ]
 }

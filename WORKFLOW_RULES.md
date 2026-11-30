@@ -10,7 +10,6 @@ Read this alongside `SKILL.md`, `CINEMATOGRAPHY_PLAYBOOK.md`, `skills/transcript
    - **Never leave faces stuck on `'neutral'`:** Change every active character's `fc` expression per beat (`'happy'`, `'shock'`, `'angry'`, `'sad'`, `'cry'`, `'scared'`, `'smug'`, `'think'`, `'laugh'`, `'hollow'`).
    - **Zero Static Sliding:** Use `walk2(d * 1.35)` whenever a character walks (`bake_states` also auto-blends `walk2` on horizontal movement so characters never slide like statues).
    - **Distinct Time-of-Day Lighting:** Always match the story's time of day with `apply_viral_world(sc, mood='day' | 'noon' | 'sunset' | 'night')` — never render a night or sunset scene in default daylight.
-   - **No Blender / Phone Fallback (`web-studio/`):** If the creator does not have Blender (e.g. on phone/browser), generate `web-studio/src/story.json` for the included **Remotion + Three.js** renderer (`1080×1920 @ 30fps`), preview stills first, then render once approved.
 5. **Voiceover (Own MP3 OR Built-In Free Kokoro `am_adam`):**
    - If the creator sends an already-edited voiceover MP3, use it **as-is** (`"cuts": null` — do NOT cut pauses or change speed/pitch).
    - If the creator sends **only a script**, generate the free offline Adam-style narrator (`1.25x` speed + CapCut audio pitch shift ON) using `python tools/voice.py --file <script.txt> <out.mp3> --voice am_adam --speed 1.25`.

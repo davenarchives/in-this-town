@@ -476,7 +476,7 @@ def build_town_square(k, loc=(0.0, 0.0, 0.0), brand=True):
     box = k['box']; M = k['mat']
 
     cobble = materials_v2.mat_cobble('ts_cobble')
-    grass  = materials_v2.mat_grass('ts_grass')
+    grass  = materials_v2.mat_grass_rich('ts_grass')
     brick  = materials_v2.mat_brick('ts_brick', (.66, .28, .22))
     brick2 = materials_v2.mat_brick('ts_brick2', (.26, .42, .62))
     wood   = materials_v2.mat_wood_planks('ts_wood', (.46, .28, .15))
@@ -561,7 +561,7 @@ def build_mansion_row(k, loc=(0.0, 0.0, 0.0), brand=True):
     root = k['empty']('MansionRow_Root', (ox, oy, oz))
     box = k['box']; M = k['mat']
 
-    grass  = materials_v2.mat_grass('mr_grass')
+    grass  = materials_v2.mat_grass_rich('mr_grass')
     asph   = materials_v2.mat_asphalt('mr_asph')
     glass  = materials_v2.mat_window_glass('mr_glass')
     stucco = M('mr_stucco', (.94, .95, .96), .45)

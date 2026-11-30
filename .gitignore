@@ -10,8 +10,6 @@ assets/preview_stills/
 assets/next_gen_stills/
 
 # Generated scripts, logs, caches & OS files
-web-studio/node_modules/
-web-studio/out/
 *_v1.py
 log_*.txt
 *_progress.txt

@@ -10,7 +10,7 @@ SETUP (once)
 3. Unzip this folder anywhere on your PC.
 4. Attach this kit to Claude, Gemini, or ChatGPT and send:
 
-   Set up my In This Town Roblox Stories studio from this kit. Read README.md, SKILL.md, and WORKFLOW_RULES.md, then wait for my voiceover or script.
+   Set up my Roblox Shorts studio from this kit. Read SKILL.md and follow it.
 
 EVERY VIDEO AFTER THAT
 1. Send your voiceover MP3, OR just send a text script (tools/voice.py generates the offline Adam voice automatically).
