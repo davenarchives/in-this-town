@@ -2082,7 +2082,7 @@ try:
     # and skin it to a copy of the Blocky Rig so every pose/walk/gesture in the library works on it.
     CHARDIR = os.path.join(HERE, 'packs')
     # per-avatar fixes found by eye: extra yaw (degrees) when the export faces the wrong way
-    IMP_YAW = {'1': 180, '5': 180, '7': 180, '10': 180, '11': 180}      # shipped avatars that come in facing backwards; add yours if needed
+    IMP_YAW = {'3': 180, '5': 180, '7': 180, '8': 180}      # shipped avatars that come in facing backwards; add yours if needed
     # which emotion-face family suits each avatar (faces2 pack: E_<fam>_<emotion>.png)
     IMP_FAM = {'1': 'tom', '2': 'pr', '3': 'mom', '4': 'tom', '5': 'pr', '6': 'npc', '7': 'pr', '9': 'npc', '10': 'npc', '11': 'npc', '12': 'npc', '13': 'mom', '14': 'tom', '15': 'pr'}   # eye style per shipped avatar; default 'npc'
     def _bb(objs):
