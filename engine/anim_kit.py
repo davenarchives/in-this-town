@@ -2351,8 +2351,10 @@ try:
             label(num, (0, -.06 * u, 0), .36 * u, (1, 1, 1), parent=e)
             attachf(e, ch, 'Uppertorso'); BADGES.append(e)
         return f
-    def make_side(nm, cid, scale=1.0, extra=()):
-        c = mk_imp(nm, cid, None, scale)
+    def make_side(nm, cid, scale=1.0, extra=(), emotion_faces=False, fam='npc'):
+        c = mk_imp(nm, cid, fam if emotion_faces else None, scale)
+        if emotion_faces:
+            c.__class__ = HeroImp
         bpy.context.view_layer.update()
         for e in extra: e(c)
         return c
@@ -2417,9 +2419,24 @@ try:
     def bake_states(ch, seq):
         arm = ch.arm; arm.rotation_mode = 'XYZ'
         L = [[], [], []]; RX = []; R = []; Q = {j: [[], [], [], []] for j in JOINTS}
+        dist = 0.0; prev_xy = None
         for (x, y, z, hdg, p, fc, tilt) in seq:
-            for i, v in enumerate((x, y, z + p.get('bob', 0.))): L[i].append(v)
-            RX.append(tilt * D2R); R.append(hdg * D2R); qs = pose_quats(ch, p)
+            p_use = p
+            if prev_xy is not None:
+                step = math.hypot(x - prev_xy[0], y - prev_xy[1])
+                if step > 0.025:
+                    dist += step
+                    # Auto-walk guard: if the character is moving horizontally without explicit walk/sit leg motion,
+                    # blend in a real walk2 cycle so characters never slide like statues.
+                    ul_l = abs(p.get('ulLX', 0.0)); ul_r = abs(p.get('ulRX', 0.0))
+                    is_sitting = (p.get('ulLX', 0.0) <= -60.0 and p.get('ulRX', 0.0) <= -60.0)
+                    if not is_sitting and ul_l < 6.0 and ul_r < 6.0:
+                        amp = clamp(step * 95.0, 18.0, 42.0)
+                        w_pose = walk2(dist * 1.35, amp=amp, arm=.85, knee=amp * .85, lean=min(8.0, step * 14.0))
+                        p_use = add(p, w_pose)
+            prev_xy = (x, y)
+            for i, v in enumerate((x, y, z + p_use.get('bob', 0.))): L[i].append(v)
+            RX.append(tilt * D2R); R.append(hdg * D2R); qs = pose_quats(ch, p_use)
             for j in JOINTS:
                 for i in range(4): Q[j][i].append(qs[j][i])
         for i in range(3): bake(arm, 'location', i, FRAMES, L[i])

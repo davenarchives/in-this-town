@@ -7,6 +7,12 @@ description: Make vertical Roblox-style animated story Shorts (blocky characters
 
 > **© Daven — free kit, NOT FOR SALE.** See `LICENSE.txt`.
 >
+> **Core Quality Rules (Always Enforce):**
+> - **Expressions:** Prefer procedural `mkr(...)` characters (non-`.obj`) for speaking roles so every character uses all 262 `faces2/` expressions + lip-sync, and switch `fc` on every emotional beat (never leave `'neutral'`).
+> - **Walking:** Always animate movement with `walk2(...)` (never slide characters statically; `bake_states` also auto-blends walk cycles as a safeguard).
+> - **Day / Noon / Sunset / Night:** Call `apply_viral_world(sc, mood='day'|'noon'|'sunset'|'night')` so morning, midday overhead sun, sunset, and moonlit night are unmistakably distinct.
+> - **No Blender / Phone Mode:** If the creator doesn't have Blender, use `web-studio/` (Remotion + Three.js) by writing `web-studio/src/story.json`, sending preview stills first, and rendering 1080p only after approval.
+>
 > **Companion Skills (Read Before Every New Video):**
 > - `WORKFLOW_RULES.md` — channel defaults (1080p, `c17` Hero, `c1`–`c16` cast, `music/bgm.mp3`, 1-word pop captions, subtle image-only trademark).
 > - `skills/transcript-director.md` — mandatory 1:1 line-by-line transcript-to-shot lore audit (inspired by `smixs/visual-skills` & `SkyworkAI/Skywork-Skills`).

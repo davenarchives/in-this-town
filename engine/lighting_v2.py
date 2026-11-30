@@ -181,18 +181,85 @@ def _get_or_create_sun(
     return sun_obj
 
 
-def apply_viral_world(sc: bpy.types.Scene, mood: str = "golden_day") -> bpy.types.Object:
-    """Configure procedural sky+clouds world and 3/4 cross-lit SUN for the given mood.
+def apply_viral_world(sc: bpy.types.Scene, mood: str = "day") -> bpy.types.Object:
+    """Configure procedural sky+clouds world and directional SUN/MOON for the given time-of-day mood.
 
-    Moods:
-    - 'golden_day': vivid cyan-blue sky (#9FD8FF -> #2E86F5), fluffy white clouds,
-      warm golden sun (energy=4.6, color=(1.0, 0.87, 0.68)), controlled fill=0.38.
-    - 'school_interior': clean neutral exterior daylight sky, warm-neutral interior
-      fill=0.15 so practical ceiling/window lights sculpt the hallway.
+    Distinct Moods:
+    - 'day' / 'morning' / 'golden_day': vivid cyan-blue sky (#9FD8FF -> #2E86F5), fluffy white clouds,
+      warm angled morning/day sun (42° tilt, energy=4.6, warm gold).
+    - 'noon': intense overhead midday sun (16° from zenith -> tight shadows directly beneath characters),
+      bright crisp cyan-white sky (#D6F0FF -> #1E75F0), pure daylight (energy=5.6).
+    - 'sunset' / 'dusk': glowing orange-violet horizon (#FF8C42 -> #4A3B8C), warm amber clouds,
+      low dramatic 72° sun casting long orange shadows.
+    - 'night': deep midnight-indigo sky (#0B1530 -> #030712), dim night clouds, cool silver-blue
+      moonlight (energy=1.35), low ambient fill=0.06 so lamps & windows glow.
+    - 'school_interior': clean neutral exterior daylight sky, controlled interior fill=0.15.
 
-    Returns the directional SUN light object.
+    Returns the directional SUN/MOON light object.
     """
-    if mood == "school_interior":
+    m = (mood or "day").strip().lower()
+
+    if m == "noon":
+        _build_sky_world(
+            sc=sc,
+            horizon_hex="#D6F0FF",
+            zenith_hex="#1E75F0",
+            cloud_color=(1.0, 1.0, 1.0, 1.0),
+            cloud_opacity=0.65,
+            camera_strength=1.28,
+            fill_strength=0.46,
+            world_name="ViralWorld_Noon",
+        )
+        return _get_or_create_sun(
+            sc=sc,
+            name="ViralSun",
+            energy=5.6,
+            color=(1.0, 0.99, 0.96),
+            rot_deg=(16.0, 0.0, 20.0),
+            angle_deg=0.8,
+        )
+
+    if m in ("sunset", "dusk", "evening"):
+        _build_sky_world(
+            sc=sc,
+            horizon_hex="#FF8C42",
+            zenith_hex="#3B2F6E",
+            cloud_color=(1.0, 0.72, 0.50, 1.0),
+            cloud_opacity=0.88,
+            camera_strength=1.10,
+            fill_strength=0.22,
+            world_name="ViralWorld_Sunset",
+        )
+        return _get_or_create_sun(
+            sc=sc,
+            name="ViralSun",
+            energy=3.8,
+            color=(1.0, 0.58, 0.28),
+            rot_deg=(72.0, 0.0, 48.0),
+            angle_deg=2.0,
+        )
+
+    if m == "night":
+        _build_sky_world(
+            sc=sc,
+            horizon_hex="#0B1530",
+            zenith_hex="#030712",
+            cloud_color=(0.14, 0.19, 0.30, 1.0),
+            cloud_opacity=0.45,
+            camera_strength=0.85,
+            fill_strength=0.06,
+            world_name="ViralWorld_Night",
+        )
+        return _get_or_create_sun(
+            sc=sc,
+            name="ViralSun",
+            energy=1.35,
+            color=(0.48, 0.66, 1.0),
+            rot_deg=(36.0, 0.0, -40.0),
+            angle_deg=2.2,
+        )
+
+    if m == "school_interior":
         _build_sky_world(
             sc=sc,
             horizon_hex="#DCEEFF",
@@ -212,7 +279,7 @@ def apply_viral_world(sc: bpy.types.Scene, mood: str = "golden_day") -> bpy.type
             angle_deg=1.8,
         )
 
-    # Default: 'golden_day'
+    # Default: 'day' / 'morning' / 'golden_day'
     _build_sky_world(
         sc=sc,
         horizon_hex="#9FD8FF",
@@ -221,7 +288,7 @@ def apply_viral_world(sc: bpy.types.Scene, mood: str = "golden_day") -> bpy.type
         cloud_opacity=0.92,
         camera_strength=1.15,
         fill_strength=0.38,
-        world_name="ViralWorld_GoldenDay",
+        world_name="ViralWorld_Day",
     )
     return _get_or_create_sun(
         sc=sc,
